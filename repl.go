@@ -7,25 +7,16 @@ import (
 	"strings"
 )
 
+type config struct {
+	commands    map[string]cliCommand
+	nextUrl     string
+	previousUrl string
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
-}
-
-func getCommands() map[string]cliCommand {
-	return map[string]cliCommand{
-		"exit": {
-			name:        "exit",
-			description: "Exit the Pokedex",
-			callback:    commandExit,
-		},
-		"help": {
-			name:        "help",
-			description: "Display a help message",
-			callback:    commandHelp,
-		},
-	}
+	callback    func(cfg *config) error
 }
 
 func cleanInput(text string) []string {
@@ -39,7 +30,7 @@ func cleanInput(text string) []string {
 	return splits
 }
 
-func startRepl() {
+func startRepl(cfg *config) error {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -50,14 +41,12 @@ func startRepl() {
 		}
 		line := scanner.Text()
 
-		if cmd, ok := getCommands()[line]; !ok {
-			fmt.Print("Unkown command")
+		if cmd, ok := cfg.commands[line]; !ok {
+			fmt.Print("Unkown command\n")
 		} else {
-			if err := cmd.callback(); err != nil {
-				fmt.Errorf("Command error: %v", err)
+			if err := cmd.callback(cfg); err != nil {
+				return fmt.Errorf("Command error: %v", err)
 			}
 		}
-
 	}
-
 }

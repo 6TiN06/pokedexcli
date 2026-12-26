@@ -1,0 +1,23 @@
+package main
+
+import (
+	"fmt"
+
+	"github.com/6TiN06/pokedexcli/internal/fetch"
+)
+
+func commandMap(c *config) error {
+	locations, err := fetch.GetLocations(c.nextUrl)
+	if err != nil {
+		return err
+	}
+
+	c.nextUrl = locations.Next
+	c.previousUrl = locations.Previous
+
+	for _, location := range locations.Results {
+		fmt.Println(location.Name)
+	}
+
+	return nil
+}
