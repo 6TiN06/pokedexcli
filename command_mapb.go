@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/6TiN06/pokedexcli/internal/fetch"
+	"github.com/6TiN06/pokedexcli/internal/pokefetch"
 )
 
 func commandMapb(c *config) error {
@@ -15,7 +15,7 @@ func commandMapb(c *config) error {
 		return nil
 	}
 
-	locations, err := fetch.GetLocations(c.previousUrl)
+	locations, err := pokefetch.GetLocations(c.previousUrl)
 	if err != nil {
 		return err
 	}

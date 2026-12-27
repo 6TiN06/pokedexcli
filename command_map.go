@@ -3,11 +3,11 @@ package main
 import (
 	"fmt"
 
-	"github.com/6TiN06/pokedexcli/internal/fetch"
+	"github.com/6TiN06/pokedexcli/internal/pokefetch"
 )
 
 func commandMap(c *config) error {
-	locations, err := fetch.GetLocations(c.nextUrl)
+	locations, err := pokefetch.GetLocations(c.nextUrl)
 	if err != nil {
 		return err
 	}

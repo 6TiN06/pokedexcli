@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/6TiN06/pokedexcli/internal/fetch"
+	fetch "github.com/6TiN06/pokedexcli/internal/pokefetch"
 )
 
 func main() {

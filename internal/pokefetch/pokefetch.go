@@ -1,4 +1,4 @@
-package fetch
+package pokefetch
 
 import (
 	"encoding/json"
