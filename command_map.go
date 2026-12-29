@@ -7,7 +7,7 @@ import (
 )
 
 func commandMap(c *config) error {
-	locations, err := pokefetch.GetLocations(c.nextUrl)
+	locations, err := pokefetch.GetLocations(c.nextUrl, c.cache)
 	if err != nil {
 		return err
 	}

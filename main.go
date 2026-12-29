@@ -1,5 +1,11 @@
 package main
 
+import (
+	"time"
+
+	"github.com/6TiN06/pokedexcli/internal/pokecache"
+)
+
 func main() {
 	cfg := config{
 		commands: map[string]cliCommand{
@@ -24,6 +30,7 @@ func main() {
 				callback:    commandMapb,
 			},
 		},
+		cache: pokecache.NewCache(5 * time.Minute),
 		nextUrl:     "",
 		previousUrl: "",
 	}

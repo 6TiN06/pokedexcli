@@ -15,7 +15,7 @@ func commandMapb(c *config) error {
 		return nil
 	}
 
-	locations, err := pokefetch.GetLocations(c.previousUrl)
+	locations, err := pokefetch.GetLocations(c.previousUrl, c.cache)
 	if err != nil {
 		return err
 	}

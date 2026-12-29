@@ -5,10 +5,13 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/6TiN06/pokedexcli/internal/pokecache"
 )
 
 type config struct {
 	commands    map[string]cliCommand
+	cache 	    pokecache.Cache
 	nextUrl     string
 	previousUrl string
 }
