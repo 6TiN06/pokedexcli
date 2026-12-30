@@ -29,8 +29,20 @@ func main() {
 				description: "Display the previous 20 locations",
 				callback:    commandMapb,
 			},
+			"explore": {
+				name:        "explore",
+				description: "Explore a location and find pokemon! 'explore <area-to-explore>'",
+				callback:    commandExplore,
+			},
+			"catch": {
+				name:        "catch",
+				description: "Catch yourself a pokemon!!",
+				callback:    commandCatch,
+			},
 		},
-		cache: pokecache.NewCache(5 * time.Minute),
+		cache:       pokecache.NewCache(5 * time.Minute),
+		discovered:  map[string]int{},
+		pokedex:     map[string]Pokemon{},
 		nextUrl:     "",
 		previousUrl: "",
 	}

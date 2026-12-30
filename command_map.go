@@ -6,7 +6,7 @@ import (
 	"github.com/6TiN06/pokedexcli/internal/pokefetch"
 )
 
-func commandMap(c *config) error {
+func commandMap(c *config, option string) error {
 	locations, err := pokefetch.GetLocations(c.nextUrl, c.cache)
 	if err != nil {
 		return err

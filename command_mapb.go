@@ -6,7 +6,7 @@ import (
 	"github.com/6TiN06/pokedexcli/internal/pokefetch"
 )
 
-func commandMapb(c *config) error {
+func commandMapb(c *config, option string) error {
 	if c.nextUrl == "" && c.previousUrl == "" {
 		fmt.Println("Call 'map' to get areas list")
 		return nil
