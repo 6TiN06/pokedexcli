@@ -341,7 +341,7 @@ func GetPokemon(c pokecache.Cache, area string) ([]pokemon, error) {
 }
 
 func CatchPokemon(c pokecache.Cache, pokemonName string) (Pokemon, error) {
-	url := "https://pokeapi.co/api/v2/location-area/" + pokemonName
+	url := "https://pokeapi.co/api/v2/pokemon/" + pokemonName
 
 	var data []byte
 

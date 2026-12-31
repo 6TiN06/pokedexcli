@@ -39,6 +39,16 @@ func main() {
 				description: "Catch yourself a pokemon!!",
 				callback:    commandCatch,
 			},
+			"inspect": {
+				name:        "inspect",
+				description: "Get detailed information of a caught pokemon",
+				callback:    commandInspect,
+			},
+			"pokedex": {
+				name:        "pokedex",
+				description: "List all caught pokemon",
+				callback:    commandPokedex,
+			},
 		},
 		cache:       pokecache.NewCache(5 * time.Minute),
 		discovered:  map[string]int{},
